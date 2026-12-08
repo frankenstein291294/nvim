@@ -15,8 +15,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
             -- Enable (broadcasting) snippet capability for completion
             local capabilities = vim.lsp.protocol.make_client_capabilities()
+            capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
             capabilities.textDocument.completion.completionItem.snippetSupport = true
-            vim.lsp.config('html', {
+            vim.lsp.config('*', {
                 capabilities = capabilities,
             })
 
