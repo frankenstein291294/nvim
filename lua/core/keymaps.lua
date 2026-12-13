@@ -3,7 +3,8 @@ vim.g.mapleader = ';'
 
 --[[-- FUNTION TO MAPPING --]]
 local mapper = function(mode, key, result)
-  vim.api.nvim_set_keymap(mode, key, result, {noremap = true, silent = true})
+    vim.keymap.set(mode, key, result, {noremap = true, silent = true})
+  --vim.api.nvim_set_keymap(mode, key, result, {noremap = true, silent = true})
 end
 
 
@@ -17,6 +18,16 @@ mapper("n", "<Leader>z", ":qa<CR>")
 --Clear nohlsearch
 mapper("n", "<Leader>ch", ":nohlsearch<CR>")
 
+
+--[[-- GLOBAL TO DELETE WITHOUT AFFECT CLIPBOARD --]]
+-- vim.keymap.set({'n', 'v'}, 'd', '"_d', { noremap = true })
+-- vim.keymap.set({'n', 'v'}, 'dd', '"_dd', { noremap = true })
+-- vim.keymap.set({'n', 'v'}, 'D', '"_D', { noremap = true })
+-- vim.keymap.set({'n', 'v'}, 'x', '"_x', { noremap = true })
+
+-- Mapea 'y' y 'Y' para que copien al portapapeles del sistema setting in global config clipboard = ""
+-- vim.keymap.set({'n', 'v'}, 'y', '"+y', { noremap = true })
+-- vim.keymap.set('n', 'Y', '"+Y', { noremap = true })
 
 --[[-- TABS --]]
 --Next tab
@@ -98,6 +109,8 @@ mapper("n", "_", ":m .-2<CR>==")
 mapper("n", "+", ":m .+1<CR>==")
 mapper("v", "_", ":m '<-2<CR>gv=gv'")
 mapper("v", "+", ":m '>+1<CR>gv=gv'")
+
+--[[-- DUPPLY LINE --]]
 mapper("n", "<Leader>dl", ":t.<CR>")
 
 
@@ -182,7 +195,7 @@ mapper("n", "<Leader>om", ":CocCommand markdown-preview-enhanced.openPreview<CR>
 --[[ Comfortable motion --]]
 vim.g.comfortable_motion_scroll_down_key = "j"
 vim.g.comfortable_motion_scroll_up_key = "k"
-mapper('n', '<ScrollWheelDown>', ':call comfortable_motion#flick(30)<CR>')
-mapper('n', '<ScrollWheelUp>', ':call comfortable_motion#flick(-30)<CR>')
+mapper({'n', 'v'}, '<ScrollWheelDown>', ':call comfortable_motion#flick(30)<CR>')
+mapper({'n', 'v'}, '<ScrollWheelUp>', ':call comfortable_motion#flick(-30)<CR>')
 
 
